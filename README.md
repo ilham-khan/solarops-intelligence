@@ -4,11 +4,13 @@
 
 SolarOps estimates expected daily electricity generation, identifies unusually low output, and presents results in an interactive dashboard. The project connects renewable-energy operations with data engineering, SQL, regression modelling and frontend development.
 
-> **Data and authorship:** This is an AI-assisted educational portfolio scaffold. Every installation, weather reading and fault in the dataset is simulated. It is not an employer system or client deployment. A learner should complete the implementation exercises below, verify the outputs, and document their actual contributions before presenting this as their own work.
+> **Data and authorship:** This is a guided educational portfolio scaffold prepared with external assistance for Ilham Khan; it is not a claim of independent authorship. Every installation, weather reading and fault in the dataset is simulated. It is not an employer system or client deployment. Ilham should complete the implementation exercises below, verify the outputs, and document his own contributions. Any disclosures required by a university must be made accurately.
 
 ![Measured synthetic holdout results: energy trend and MAE comparison](docs/assets/holdout_evaluation.png)
 
 ## Quick start
+
+[Open the live SolarOps dashboard](https://ilham-khan.github.io/solarops-intelligence/).
 
 The dashboard works offline: open [docs/index.html](docs/index.html) in a modern browser. Alternatively, from the project root:
 
@@ -140,7 +142,7 @@ with sqlite3.connect("data/solarops.sqlite3") as db:
    ```bash
    git init
    git add .
-   git commit -m "Initial AI-assisted SolarOps portfolio scaffold"
+   git commit -m "Initial guided SolarOps portfolio scaffold"
    git branch -M main
    git remote add origin https://github.com/YOUR_USERNAME/solarops-intelligence.git
    git push -u origin main
@@ -161,7 +163,7 @@ The dashboard does not collect user information or require a third-party service
 
 ## Local verification
 
-The 12 Python tests and six Node.js tests passed during preparation. Full browser rendering was not verified because the local browser executable was unavailable. Before publishing, open `docs/index.html` on desktop and mobile and check the menu, filters, chart, pagination, estimator and CSV download. GitHub Actions itself has not yet run; it will run after pushing to GitHub.
+All 12 Python tests and six Node.js tests passed on re-verification. The GitHub Actions reproducibility workflow and GitHub Pages deployment completed successfully. The published dashboard was opened and its rendered data checked; mobile rendering has not been comprehensively verified.
 
 ## License
 
