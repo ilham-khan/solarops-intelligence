@@ -1,0 +1,5 @@
+site_id,site_name,capacity_kwp,actual_kwh,expected_kwh,alert_count
+PV-01,Cedar,12.0,1479.926,1520.575,6
+PV-02,Meadow,25.0,3228.804,3362.4,7
+PV-03,Summit,48.0,5607.303,5699.615,4
+PV-04,Horizon,75.0,10001.201,9911.718,1

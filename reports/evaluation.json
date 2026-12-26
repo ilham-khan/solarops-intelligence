@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "data_source": "Deterministic synthetic data; no real installations or customer records",
+  "splits": {
+    "train": {
+      "rows": 1020,
+      "start": "2025-01-01",
+      "end": "2025-09-12"
+    },
+    "calibration": {
+      "rows": 220,
+      "start": "2025-09-13",
+      "end": "2025-11-06"
+    },
+    "test": {
+      "rows": 220,
+      "start": "2025-11-07",
+      "end": "2025-12-31"
+    }
+  },
+  "evaluation": {
+    "population": "Normal synthetic holdout readings",
+    "rows": 207,
+    "ridge": {
+      "mae_kwh": 2.6324739482212967,
+      "rmse_kwh": 3.9918417379425692,
+      "r2": 0.9961709660993517
+    },
+    "baseline": {
+      "mae_kwh": 4.682797004830917,
+      "rmse_kwh": 7.2115314168872375,
+      "r2": 0.9875032356168437
+    }
+  },
+  "detection": {
+    "population": "All holdout readings",
+    "rows": 220,
+    "tp": 13,
+    "fp": 5,
+    "fn": 0,
+    "tn": 202,
+    "precision": 0.7222222222222222,
+    "recall": 1.0
+  },
+  "model": {
+    "name": "Ridge regression",
+    "features": [
+      "sun_hours",
+      "heat_interaction",
+      "age_interaction"
+    ],
+    "coefficients": [
+      0.8403247111051262,
+      -0.004333917196120147,
+      -0.009986248616266987
+    ],
+    "intercept": -0.029379758495840846,
+    "alpha": 0.5,
+    "training_bounds": {
+      "capacity_kwp": [
+        12.0,
+        75.0
+      ],
+      "sun_hours": [
+        1.376,
+        8.4
+      ],
+      "temperature_c": [
+        5.97,
+        43.48
+      ],
+      "age_years": [
+        0.7,
+        4.3
+      ]
+    },
+    "alert_threshold": 0.07313794707936752
+  }
+}
