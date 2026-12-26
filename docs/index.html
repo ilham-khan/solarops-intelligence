@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SolarOps Intelligence — reproducible solar energy analytics and underperformance detection using simulated data.">
+<title>SolarOps Intelligence | Ilham Khan</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="analytics.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to dashboard</a>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#main"><span class="brand-mark">☀</span><span>SolarOps<small>INTELLIGENCE</small></span></a>
+  <p class="nav-label">WORKSPACE</p>
+  <nav aria-label="Dashboard sections">
+    <a class="active" href="#main"><span>▥</span> Performance</a>
+    <a href="#alerts"><span>◉</span> Underperformance</a>
+    <a href="#forecast"><span>↗</span> Yield estimator</a>
+    <a href="#model"><span>⌗</span> Model evaluation</a>
+  </nav>
+  <div class="sidebar-note"><span class="status-dot"></span> Simulation mode<p>All sites and energy readings are synthetic. No live system connection.</p></div>
+  <div class="sidebar-footer"><strong>Ilham Khan</strong><br><small>Portfolio project · Python · ML · Analytics</small></div>
+</aside>
+<main id="main">
+  <header class="page-header">
+    <div><div class="eyebrow"><span class="status-dot"></span> SOLAROPS INTELLIGENCE · PORTFOLIO PROJECT</div><h1>Ilham Khan</h1><p><strong>Solar Energy Performance Overview</strong> · Daily photovoltaic generation and model-based underperformance detection.</p></div>
+    <button class="button secondary" id="export">↓ Export readings</button>
+  </header>
+  <div class="filter-bar">
+    <div class="filter-heading"><span class="filter-icon">▦</span><div><strong>Holdout performance</strong><small id="periodLabel">Loading…</small></div></div>
+    <label>System<select id="siteFilter"><option value="all">All systems</option></select></label>
+    <label>Time range<select id="rangeFilter"><option value="all">Full test period</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label>
+  </div>
+  <section class="kpi-grid" aria-label="Performance indicators">
+    <article class="card kpi"><div class="kpi-label">Actual generation<span class="icon green">⚡</span></div><div class="metric" id="actualKpi">—</div><p id="actualSub">Observed energy</p></article>
+    <article class="card kpi"><div class="kpi-label">Expected generation<span class="icon blue">↗</span></div><div class="metric" id="expectedKpi">—</div><p>Ridge regression estimate</p></article>
+    <article class="card kpi"><div class="kpi-label">Yield attainment<span class="icon purple">◎</span></div><div class="metric" id="ratioKpi">—</div><p>Actual ÷ expected energy</p></article>
+    <article class="card kpi"><div class="kpi-label">Underperformance alerts<span class="icon orange">!</span></div><div class="metric" id="alertKpi">—</div><p id="alertSub">Flagged site-days</p></article>
+  </section>
+  <section class="overview-grid">
+    <article class="card trend-card"><div class="section-head"><div><h2>Daily energy generation</h2><p>Actual readings compared with expected output (kWh)</p></div><div class="legend"><span class="legend-dot actual"></span> Actual <span class="legend-dot expected"></span> Expected</div></div><div class="chart-wrap"><canvas id="trend" role="img" aria-label="Daily energy generation trend"></canvas><p id="chartSummary" class="sr-only" aria-live="polite"></p></div><div class="chart-note"><span class="legend-dot alert"></span> Orange markers indicate days with one or more alerted site readings.</div></article>
+    <article class="card sites-card"><div class="section-head"><div><h2>System performance</h2><p>Energy attainment by site</p></div></div><div id="siteBars"></div><div class="site-footer"><span class="legend-dot actual"></span> Actual as % of expected</div></article>
+  </section>
+  <section class="card alerts-card" id="alerts">
+    <div class="section-head"><div><h2>Underperformance alerts <span class="count" id="alertCount">0</span></h2><p>Site-days exceeding the calibrated shortfall threshold.</p></div><label class="check"><input type="checkbox" id="showAll"> Show all readings</label></div>
+    <div class="table-scroll"><table><thead><tr><th>Date</th><th>System</th><th class="number">Actual (kWh)</th><th class="number">Expected (kWh)</th><th class="number">Shortfall</th><th>Status</th></tr></thead><tbody id="alertsBody"></tbody></table></div>
+    <div class="table-footer"><span id="rowsLabel"></span><div><button class="button small secondary" id="prevPage">Previous</button><button class="button small secondary" id="nextPage">Next</button></div></div>
+  </section>
+  <section class="bottom-grid">
+    <article class="card forecast-card" id="forecast">
+      <div class="section-head"><div><h2>Daily yield estimator</h2><p>Adjust hypothetical site and weather inputs to run the trained model.</p></div></div>
+      <div class="input-grid">
+        <label>Capacity (kWp)<input id="capacity" type="number" min="0.1" max="200" step="0.1" value="25"></label>
+        <label>Peak sun hours<input id="sun" type="number" min="0" max="10" step="0.1" value="4.8"></label>
+        <label>Temperature (°C)<input id="temp" type="number" min="-10" max="55" step="0.1" value="25"></label>
+        <label>System age (years)<input id="age" type="number" min="0" max="25" step="0.1" value="2"></label>
+      </div>
+      <div class="estimate"><span>Estimated daily energy</span><div id="forecastValue" class="estimate-value" aria-live="polite">—</div><p id="forecastBaseline"></p></div>
+      <p id="forecastNote" class="footnote">Scenario estimate, not a weather forecast or an engineering guarantee.</p>
+    </article>
+    <article class="card model-card" id="model">
+      <div class="section-head"><div><h2>Model evaluation</h2><p>Fixed chronological holdout; unaffected by dashboard filters.</p></div><span class="model-pill">RIDGE</span></div>
+      <div class="model-hero"><div><span>Mean absolute error</span><strong id="maeValue">—</strong></div><div class="improvement" id="improvement"></div></div>
+      <div class="compare-row"><span>Fixed-ratio baseline</span><strong id="baseMae"></strong></div><div class="compare-track"><div id="baseBar" class="base-bar"></div></div>
+      <div class="compare-row"><span>Ridge regression</span><strong id="ridgeMae"></strong></div><div class="compare-track"><div id="ridgeBar" class="ridge-bar"></div></div>
+      <div class="det-grid"><div><small>Alert precision</small><strong id="precision"></strong></div><div><small>Alert recall</small><strong id="recall"></strong></div><div><small>Threshold</small><strong id="threshold"></strong></div></div>
+      <p id="modelNote" class="footnote"></p>
+    </article>
+  </section>
+  <footer class="footer"><span>SolarOps Intelligence · Portfolio project prepared for Ilham Khan</span><span>Simulated data · Not validated for operational use</span></footer>
+</main>
+</div>
+</body>
+</html>
