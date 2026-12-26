@@ -1,6 +1,6 @@
 # Student implementation and interview guide
 
-This repository is an AI-assisted starter. It provides a working application, but a student should not claim that they independently authored it without doing the work. Use the exercises below to turn it into a genuine learning portfolio.
+This repository is a guided educational starter prepared with external assistance. It provides a working application, not independently authored work by Ilham. A student should claim only their own documented contributions and accurately disclose assistance where required. Use the exercises below to turn it into a genuine learning portfolio.
 
 ## Personal contribution checklist
 
@@ -14,7 +14,7 @@ This repository is an AI-assisted starter. It provides a working application, bu
 
 Suggested contribution note after doing the work:
 
-> I used an AI-assisted SolarOps scaffold as a starting point, reproduced the evaluation, implemented [specific changes], verified [specific tests/results], and documented the model assumptions and limitations.
+> I used a guided SolarOps scaffold as a starting point, reproduced the evaluation, implemented [specific changes], verified [specific tests/results], and documented the model assumptions and limitations.
 
 ## Interview preparation
 
@@ -30,9 +30,9 @@ Suggested contribution note after doing the work:
 ## CV wording template (after genuine implementation and verification)
 
 **SolarOps Intelligence – Solar PV Analytics and Machine Learning | Personal Portfolio Project**
-- Extended and evaluated an AI-assisted Python/SQL solar performance prototype, using simulated PV data and chronological training, calibration and holdout sets.
+- Extended and evaluated a guided Python/SQL solar performance prototype, using simulated PV data and chronological training, calibration and holdout sets.
 - Implemented [your actual feature or improvement], tested [your actual tests] and documented evaluation results, model limitations and deployment.
 - Technologies: Python, NumPy, scikit-learn, SQLite, HTML, CSS, JavaScript, GitHub Pages.
 
-GitHub: [add actual published repository URL]
-Live demo: [add actual GitHub Pages URL]
+GitHub: https://github.com/ilham-khan/solarops-intelligence
+Live demo: https://ilham-khan.github.io/solarops-intelligence/
